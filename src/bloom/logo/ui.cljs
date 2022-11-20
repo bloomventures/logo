@@ -68,9 +68,13 @@
   (let [view (if @optimized?
                svg-optimized-view
                svg-view)]
-    [:div#app
+    [:div#app {:style (case data/variant
+                        :variant/dark-on-light {:color "black"
+                                                :background "white"}
+                        :variant/light-on-dark {:color "white"
+                                                :background "black"})}
      [:style
-      "body { margin: 0; padding: 2em; color: white; background: black }"]
+      "body { margin: 0; padding: 2em; }"]
 
      [view]
 

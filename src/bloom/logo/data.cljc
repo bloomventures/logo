@@ -1,10 +1,20 @@
 (ns bloom.logo.data)
 
+(def variant
+  #_:variant/dark-on-light
+  :variant/light-on-dark)
+
 (def logo
-  {:colors {:light "#FFFC" ;; white 80%
-            :medium "#FFF7" ;; white 46%
-            :dark "#FFF3" ;; white 20%
-            }
+  {:colors (case variant
+             :variant/dark-on-light
+             {:light "hsl(0deg 0% 80%)" ;; white 80%
+              :medium "hsl(0deg 0% 50%)" ;; white 46%
+              :dark "hsl(0deg 0% 20%)" ;; white 20%
+              }
+             {:light "#FFFC" ;; white 80%
+              :medium "#FFF7" ;; white 46%
+              :dark "#FFF3" ;; white 20%
+              })
    ;; a is vertex nearest center, then clockwise: b, c, d
    ;; a+ is extra depth vertext corresponding to a
    :shards [{:points {:a [237 207]
